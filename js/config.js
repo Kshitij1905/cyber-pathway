@@ -6,6 +6,6 @@
  * handy for development and still gives sensible results. */
 window.CP = window.CP || {};
 CP.CONFIG = {
-  proxyUrl: "",
+  proxyUrl: "https://cyber-pathway-proxy.kshitij1905.workers.dev",
   requestTimeoutMs: 15000
 };
