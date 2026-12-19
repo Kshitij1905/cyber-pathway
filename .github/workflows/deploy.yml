@@ -19,17 +19,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+
+      # Publish only the website. The worker/ folder and repo docs stay out of Pages.
       - name: Assemble site
         run: |
           mkdir _site
           cp -r index.html css js _site/
           touch _site/.nojekyll
+
       - name: Check for accidentally committed secrets
         run: |
           if grep -rEn "AIza[0-9A-Za-z_-]{30,}|sk-[A-Za-z0-9]{20,}" _site; then
-            echo "::error::Something that looks like an API key is in the site files."
+            echo "::error::Something that looks like an API key is in the site files. Keys belong in the Cloudflare Worker only."
             exit 1
           fi
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with:
