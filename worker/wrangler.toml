@@ -13,14 +13,15 @@ ALLOWED_ORIGINS = "https://kshitij1905.github.io"
 MODEL = "gemini-3.8-flash"
 FALLBACK_MODEL = "gemini-3.5-flash-lite"
 
-# Per-IP limit: 5 analyses per minute. Period must be 10 or 60 seconds.
+# Per-IP limit: 30 analyses per minute. A whole classroom usually shares one school IP,
+# so this needs to be well above one student's needs. Period must be 10 or 60 seconds.
 # Needs Wrangler 4.36.0 or later.
 [[ratelimits]]
 name = "AI_RATE_LIMITER"
 namespace_id = "1001"
 
   [ratelimits.simple]
-  limit = 5
+  limit = 30
   period = 60
 
 # The API key is NOT set here. Run:  npx wrangler secret put GEMINI_API_KEY

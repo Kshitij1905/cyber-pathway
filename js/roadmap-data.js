@@ -6,9 +6,9 @@ window.CP = window.CP || {};
 
 CP.COST_TIERS = {
   free: { label: "Free", desc: "No cost" },
-  "$": { label: "$", desc: "Under US$150" },
-  "$$": { label: "$$", desc: "US$150 to 500" },
-  "$$$": { label: "$$$", desc: "Over US$500, usually employer-paid" }
+  "$": { label: "Low cost", desc: "Under US$150" },
+  "$$": { label: "Mid cost", desc: "US$150 to 500" },
+  "$$$": { label: "High cost", desc: "Over US$500, usually employer-paid" }
 };
 
 CP.STAGES = [
@@ -20,41 +20,41 @@ CP.STAGES = [
 
 /* Shared items reused across roles. */
 const C = {
-  picoctf: { name: "picoCTF", by: "Carnegie Mellon University", cost: "free", kind: "Competition / practice", why: "Beginner-friendly hacking puzzles built for high school students. Year-round practice gym." },
-  cyberpatriot: { name: "CyberPatriot or a local school cyber competition", by: "Air & Space Forces Association (US); similar programmes exist elsewhere", cost: "free", kind: "Team competition", why: "Team-based defence competition. Great on a university application and teaches Windows and Linux hardening." },
-  thmPre: { name: "TryHackMe 'Pre Security' path (free rooms)", by: "TryHackMe", cost: "free", kind: "Hands-on course", why: "Gentle intro to networking, Linux and how the web works. The free rooms are enough to start." },
-  netacad: { name: "Cisco Networking Academy intro courses", by: "Cisco", cost: "free", kind: "Course", why: "Free self-paced courses on networking and cybersecurity basics with certificates of completion." },
-  cs50: { name: "CS50x or CS50P (Python)", by: "Harvard / edX", cost: "free", kind: "Course", why: "A rigorous, free introduction to programming. Python is the most useful language for security work." },
-  isc2cc: { name: "ISC2 Certified in Cybersecurity (CC)", by: "ISC2", cost: "$$", kind: "Entry-level certification", why: "A broad beginner credential. ISC2's free 'One Million' programme ended in 2026, so check isc2.org for current pricing before you plan around it." },
-  netplus: { name: "CompTIA Network+ or Cisco CCNA", by: "CompTIA / Cisco", cost: "$$", kind: "Foundation certification", why: "Proves you understand networking, which almost every security role assumes. CCNA is harder and more respected for network-heavy jobs." },
-  secplus: { name: "CompTIA Security+", by: "CompTIA", cost: "$$", kind: "Entry-level certification", why: "The most commonly requested entry-level security cert in job ads. The new SY0-801 version launched in November 2026. Student discounts exist." },
-  googleCert: { name: "Google Cybersecurity Professional Certificate", by: "Google / Coursera", cost: "$", kind: "Course", why: "Practical intro with labs on Linux, SQL, SIEM tools and Python. Paid by monthly subscription; Coursera offers financial aid." },
-  cysa: { name: "CompTIA CySA+", by: "CompTIA", cost: "$$", kind: "Role-specific certification", why: "Focused on detection and analysis. Good follow-up to Security+ for SOC roles." },
-  btl1: { name: "Blue Team Level 1 (BTL1)", by: "Security Blue Team", cost: "$$", kind: "Practical certification", why: "Hands-on exam where you actually investigate an incident. Respected by many SOC hiring managers." },
-  splunk: { name: "Splunk free training + Core Certified User", by: "Splunk", cost: "$", kind: "Tool certification", why: "SIEM tools are what SOC analysts use all day. The training is free; the exam is cheap." },
-  sc200: { name: "Microsoft SC-200 (Security Operations Analyst)", by: "Microsoft", cost: "$$", kind: "Tool certification", why: "Useful if employers near you use Microsoft Sentinel and Defender. Check job ads first." },
-  cyberdefenders: { name: "CyberDefenders and Blue Team Labs Online", by: "Community platforms", cost: "free", kind: "Practice labs", why: "Free investigation challenges using real tools. Write-ups of these make good portfolio pieces." },
-  ejpt: { name: "eJPT (Junior Penetration Tester)", by: "INE", cost: "$$", kind: "Practical certification", why: "A hands-on, beginner-level pen testing exam. Good first offensive credential." },
-  pnpt: { name: "PNPT (Practical Network Penetration Tester)", by: "TCM Security", cost: "$$", kind: "Practical certification", why: "Full practical test including a written report and debrief, which mirrors the real job." },
-  pentestplus: { name: "CompTIA PenTest+", by: "CompTIA", cost: "$$", kind: "Certification", why: "Multiple-choice plus some practical questions. Asked for in some government and consulting jobs." },
-  oscp: { name: "OSCP (OffSec Certified Professional)", by: "OffSec", cost: "$$$", kind: "Advanced practical certification", why: "Highly respected but hard and expensive. Most people take it after a year or two of experience, often with employer funding." },
-  portswigger: { name: "PortSwigger Web Security Academy", by: "PortSwigger", cost: "free", kind: "Hands-on course", why: "The best free resource for learning web application security, with hundreds of labs." },
-  htb: { name: "Hack The Box / TryHackMe offensive paths", by: "Hack The Box / TryHackMe", cost: "$", kind: "Practice labs", why: "Legal practice machines. Free tiers exist; a low monthly subscription unlocks more." },
-  iso27001: { name: "ISO/IEC 27001 Foundation (or Lead Implementer later)", by: "Various accredited training bodies", cost: "$$", kind: "Standards certification", why: "ISO 27001 is the most common security standard GRC teams work with. Foundation level is enough for a graduate." },
-  nistCsf: { name: "NIST Cybersecurity Framework and Privacy Framework (self-study)", by: "NIST", cost: "free", kind: "Self-study", why: "Free official documents that many companies follow. Reading them is real GRC preparation." },
-  cisa: { name: "ISACA CISA / CRISC / CISM", by: "ISACA", cost: "$$$", kind: "Senior certification", why: "Well known in audit and risk, but full certification needs several years of relevant work experience." },
-  cissp: { name: "ISC2 CISSP", by: "ISC2", cost: "$$$", kind: "Senior certification", why: "Requires five years of paid security experience. Asked for in senior and architect roles. Don't take it as a graduate." },
-  awsCp: { name: "AWS Cloud Practitioner or Azure AZ-900", by: "AWS / Microsoft", cost: "$", kind: "Cloud foundation", why: "Cheap, broad intro to how a major cloud platform works." },
-  awsSaa: { name: "AWS Solutions Architect Associate or Azure Administrator (AZ-104)", by: "AWS / Microsoft", cost: "$$", kind: "Cloud associate certification", why: "Shows you can actually build on a cloud platform, which cloud security teams expect." },
-  sc900: { name: "Microsoft SC-900 (Security, Compliance & Identity Fundamentals)", by: "Microsoft", cost: "$", kind: "Fundamentals certification", why: "Short, cheap intro to identity and security concepts in Microsoft cloud." },
-  cloudSecSpec: { name: "AWS Security Specialty / Azure AZ-500 / CCSK", by: "AWS / Microsoft / Cloud Security Alliance", cost: "$$", kind: "Cloud security certification", why: "Specialist cloud security credentials. Better taken after real cloud experience." },
-  owasp: { name: "OWASP Top 10 and OWASP Juice Shop", by: "OWASP", cost: "free", kind: "Self-study / practice", why: "The standard list of web app risks, plus a deliberately vulnerable app to practise on legally." },
-  bscp: { name: "Burp Suite Certified Practitioner", by: "PortSwigger", cost: "$", kind: "Practical certification", why: "A cheap, hard, practical web security exam that AppSec teams respect." },
-  boneh: { name: "Cryptography I", by: "Stanford (Dan Boneh) on Coursera", cost: "free", kind: "University course", why: "A real university-level crypto course you can audit for free." },
-  cryptopals: { name: "Cryptopals challenges", by: "Community", cost: "free", kind: "Practice", why: "Programming challenges where you break real (old) crypto. Great preparation for research." },
+  picoctf: { url: "https://picoctf.org/", name: "picoCTF", by: "Carnegie Mellon University", cost: "free", kind: "Competition / practice", why: "Beginner-friendly hacking puzzles built for high school students. Year-round practice gym." },
+  cyberpatriot: { localCompetition: true, name: "A school or national cyber competition", by: "Varies by country", cost: "free", kind: "Team competition", why: "Team-based defence competitions look great on a university application and teach you to secure Windows and Linux." },
+  thmPre: { url: "https://tryhackme.com/", name: "TryHackMe 'Pre Security' path (free rooms)", by: "TryHackMe", cost: "free", kind: "Hands-on course", why: "Gentle intro to networking, Linux and how the web works. The free rooms are enough to start." },
+  netacad: { url: "https://www.netacad.com/", name: "Cisco Networking Academy intro courses", by: "Cisco", cost: "free", kind: "Course", why: "Free self-paced courses on networking and cybersecurity basics with certificates of completion." },
+  cs50: { url: "https://cs50.harvard.edu/x/", name: "CS50x or CS50P (Python)", by: "Harvard / edX", cost: "free", kind: "Course", why: "A rigorous, free introduction to programming. Python is the most useful language for security work." },
+  isc2cc: { url: "https://www.isc2.org/certifications/cc", name: "ISC2 Certified in Cybersecurity (CC)", by: "ISC2", cost: "$$", kind: "Entry-level certification", why: "A broad beginner credential. ISC2's free 'One Million' programme ended in 2026, so check isc2.org for current pricing before you plan around it." },
+  netplus: { url: "https://www.comptia.org/certifications/network", name: "CompTIA Network+ or Cisco CCNA", by: "CompTIA / Cisco", cost: "$$", kind: "Foundation certification", why: "Proves you understand networking, which almost every security role assumes. CCNA is harder and more respected for network-heavy jobs." },
+  secplus: { url: "https://www.comptia.org/certifications/security", name: "CompTIA Security+", by: "CompTIA", cost: "$$", kind: "Entry-level certification", why: "The most commonly requested entry-level security cert in job ads. The new SY0-801 version launched in November 2026. Student discounts exist." },
+  googleCert: { url: "https://www.coursera.org/professional-certificates/google-cybersecurity", name: "Google Cybersecurity Professional Certificate", by: "Google / Coursera", cost: "$", kind: "Course", why: "Practical intro with labs on Linux, SQL, SIEM tools and Python. Paid by monthly subscription; Coursera offers financial aid." },
+  cysa: { url: "https://www.comptia.org/certifications/cybersecurity-analyst", name: "CompTIA CySA+", by: "CompTIA", cost: "$$", kind: "Role-specific certification", why: "Focused on detection and analysis. Good follow-up to Security+ for SOC roles." },
+  btl1: { url: "https://www.securityblue.team/", name: "Blue Team Level 1 (BTL1)", by: "Security Blue Team", cost: "$$", kind: "Practical certification", why: "Hands-on exam where you actually investigate an incident. Respected by many SOC hiring managers." },
+  splunk: { url: "https://www.splunk.com/en_us/training.html", name: "Splunk free training + Core Certified User", by: "Splunk", cost: "$", kind: "Tool certification", why: "SIEM tools are what SOC analysts use all day. The training is free; the exam is cheap." },
+  sc200: { url: "https://learn.microsoft.com/credentials/certifications/security-operations-analyst/", name: "Microsoft SC-200 (Security Operations Analyst)", by: "Microsoft", cost: "$$", kind: "Tool certification", why: "Useful if employers near you use Microsoft Sentinel and Defender. Check job ads first." },
+  cyberdefenders: { url: "https://cyberdefenders.org/", name: "CyberDefenders and Blue Team Labs Online", by: "Community platforms", cost: "free", kind: "Practice labs", why: "Free investigation challenges using real tools. Write-ups of these make good portfolio pieces." },
+  ejpt: { url: "https://ine.com/", name: "eJPT (Junior Penetration Tester)", by: "INE", cost: "$$", kind: "Practical certification", why: "A hands-on, beginner-level pen testing exam. Good first offensive credential." },
+  pnpt: { url: "https://tcm-sec.com/", name: "PNPT (Practical Network Penetration Tester)", by: "TCM Security", cost: "$$", kind: "Practical certification", why: "Full practical test including a written report and debrief, which mirrors the real job." },
+  pentestplus: { url: "https://www.comptia.org/certifications/pentest", name: "CompTIA PenTest+", by: "CompTIA", cost: "$$", kind: "Certification", why: "Multiple-choice plus some practical questions. Asked for in some government and consulting jobs." },
+  oscp: { url: "https://www.offsec.com/courses/pen-200/", name: "OSCP (OffSec Certified Professional)", by: "OffSec", cost: "$$$", kind: "Advanced practical certification", why: "Highly respected but hard and expensive. Most people take it after a year or two of experience, often with employer funding." },
+  portswigger: { url: "https://portswigger.net/web-security", name: "PortSwigger Web Security Academy", by: "PortSwigger", cost: "free", kind: "Hands-on course", why: "The best free resource for learning web application security, with hundreds of labs." },
+  htb: { url: "https://www.hackthebox.com/", name: "Hack The Box / TryHackMe offensive paths", by: "Hack The Box / TryHackMe", cost: "$", kind: "Practice labs", why: "Legal practice machines. Free tiers exist; a low monthly subscription unlocks more." },
+  iso27001: { url: "https://www.iso.org/standard/27001", name: "ISO/IEC 27001 Foundation (or Lead Implementer later)", by: "Various accredited training bodies", cost: "$$", kind: "Standards certification", why: "ISO 27001 is the most common security standard GRC teams work with. Foundation level is enough for a graduate." },
+  nistCsf: { url: "https://www.nist.gov/cyberframework", name: "NIST Cybersecurity Framework and Privacy Framework (self-study)", by: "NIST", cost: "free", kind: "Self-study", why: "Free official documents that many companies follow. Reading them is real GRC preparation." },
+  cisa: { url: "https://www.isaca.org/credentialing", name: "ISACA CISA / CRISC / CISM", by: "ISACA", cost: "$$$", kind: "Senior certification", why: "Well known in audit and risk, but full certification needs several years of relevant work experience." },
+  cissp: { url: "https://www.isc2.org/certifications/cissp", name: "ISC2 CISSP", by: "ISC2", cost: "$$$", kind: "Senior certification", why: "Requires five years of paid security experience. Asked for in senior and architect roles. Don't take it as a graduate." },
+  awsCp: { url: "https://aws.amazon.com/certification/", name: "AWS Cloud Practitioner or Azure AZ-900", by: "AWS / Microsoft", cost: "$", kind: "Cloud foundation", why: "Cheap, broad intro to how a major cloud platform works." },
+  awsSaa: { url: "https://aws.amazon.com/certification/", name: "AWS Solutions Architect Associate or Azure Administrator (AZ-104)", by: "AWS / Microsoft", cost: "$$", kind: "Cloud associate certification", why: "Shows you can actually build on a cloud platform, which cloud security teams expect." },
+  sc900: { url: "https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/", name: "Microsoft SC-900 (Security, Compliance & Identity Fundamentals)", by: "Microsoft", cost: "$", kind: "Fundamentals certification", why: "Short, cheap intro to identity and security concepts in Microsoft cloud." },
+  cloudSecSpec: { url: "https://aws.amazon.com/certification/", name: "AWS Security Specialty / Azure AZ-500 / CCSK", by: "AWS / Microsoft / Cloud Security Alliance", cost: "$$", kind: "Cloud security certification", why: "Specialist cloud security credentials. Better taken after real cloud experience." },
+  owasp: { url: "https://owasp.org/www-project-top-ten/", name: "OWASP Top 10 and OWASP Juice Shop", by: "OWASP", cost: "free", kind: "Self-study / practice", why: "The standard list of web app risks, plus a deliberately vulnerable app to practise on legally." },
+  bscp: { url: "https://portswigger.net/web-security/certification", name: "Burp Suite Certified Practitioner", by: "PortSwigger", cost: "$", kind: "Practical certification", why: "A cheap, hard, practical web security exam that AppSec teams respect." },
+  boneh: { url: "https://www.coursera.org/learn/crypto", name: "Cryptography I", by: "Stanford (Dan Boneh) on Coursera", cost: "free", kind: "University course", why: "A real university-level crypto course you can audit for free." },
+  cryptopals: { url: "https://cryptopals.com/", name: "Cryptopals challenges", by: "Community", cost: "free", kind: "Practice", why: "Programming challenges where you break real (old) crypto. Great preparation for research." },
   reu: { name: "Undergraduate research (e.g. REU programmes in the US, summer research schemes elsewhere)", by: "Universities / funding bodies", cost: "free", kind: "Research experience", why: "Usually paid. This counts far more than certificates for a research path." },
-  forensicsCert: { name: "GIAC GCFA / GCIH", by: "GIAC (SANS)", cost: "$$$", kind: "Advanced certification", why: "Highly regarded in DFIR. Very expensive, so normally paid for by an employer." },
-  ccna: { name: "Cisco CCNA", by: "Cisco", cost: "$$", kind: "Networking certification", why: "Deep networking knowledge is the base architects build on." }
+  forensicsCert: { url: "https://www.giac.org/", name: "GIAC GCFA / GCIH", by: "GIAC (SANS)", cost: "$$$", kind: "Advanced certification", why: "Highly regarded in DFIR. Very expensive, so normally paid for by an employer." },
+  ccna: { url: "https://www.netacad.com/", name: "Cisco CCNA", by: "Cisco", cost: "$$", kind: "Networking certification", why: "Deep networking knowledge is the base architects build on." }
 };
 
 CP.ROADMAPS = {
