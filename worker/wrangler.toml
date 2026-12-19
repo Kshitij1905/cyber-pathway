@@ -1,6 +1,8 @@
 name = "cyber-pathway-proxy"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
 
 [vars]
 # Comma-separated list of sites allowed to call this Worker.

@@ -142,13 +142,16 @@ async function callGemini(model, answers, key) {
 
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
+    signal: AbortSignal.timeout(11000), // give up on a slow model so the fallback still fits the site's wait
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: [{ role: "user", parts: [{ text: `<student_answers>\n${transcript}\n</student_answers>` }] }],
+      // Gemini 3.x: keep the default temperature (Google warns lower values can cause
+      // looping) and use low thinking, since this is a quick classification task.
       generationConfig: {
-        temperature: 0.3,
-        maxOutputTokens: 1500,
+        thinkingConfig: { thinkingLevel: "low" },
+        maxOutputTokens: 2048,
         responseMimeType: "application/json",
         responseSchema: RESPONSE_SCHEMA
       }

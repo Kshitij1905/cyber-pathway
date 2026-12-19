@@ -7,5 +7,5 @@
 window.CP = window.CP || {};
 CP.CONFIG = {
   proxyUrl: "https://cyber-pathway-proxy.kshitij1905.workers.dev",
-  requestTimeoutMs: 15000
+  requestTimeoutMs: 25000
 };
