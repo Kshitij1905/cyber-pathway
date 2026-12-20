@@ -1,10 +1,20 @@
 # Cyber Career Pathway
 
-A free, honest career guide for high school students who are curious about cyber security.
+A free, honest career guide for anyone curious about a career in cyber security, especially students choosing what to study.
 
 Students answer 8 everyday scenarios. The site ranks all seven major security roles against how they think, then lets them try a 2 to 3 minute hands-on activity for their top match. If they enjoyed it, they get a printable roadmap: portfolio projects, degree with majors, minors and electives, an optional master's/PhD track, and certifications in the order they should take them, with cost tiers. If they didn't enjoy it, the site moves them to their next match and explains how the work differs.
 
 Everything runs as a static site on GitHub Pages. AI analysis is optional and goes through a small Cloudflare Worker so the API key is never in the browser.
+
+> **About Gemini and under-18s.** Google's Gemini API terms (effective 23 March 2026) don't allow it in services directed at, or likely to be used by, people under 18. The site is written for a general audience. If you later aim it at schools, switch to a provider whose terms allow products used by minors, or set `proxyUrl` to empty to use the built-in scoring only.
+
+## What a student goes through
+
+1. Name and a "before you start" notice (not professional advice, privacy, AI use).
+2. 8 untimed scenario questions. Match scores come straight from the answers.
+3. A timed skill check: 6 questions (4 on the top role, 2 on the second), 20 or 30 seconds each, with an option to turn timers off.
+4. A 2 to 3 minute activity for the top role, then "did you enjoy it?". No moves them to the next match.
+5. A roadmap with their name on it, universities for their country (guessed from the time zone, changeable), prices in local currency, and links to every course and certification. Saving as PDF names the file after the student and role.
 
 ## How it fits together
 
@@ -28,6 +38,8 @@ GitHub Pages (static site) ──POST /analyze──▶ Cloudflare Worker ──
 | `js/config.js` | The only setting you need to change: your Worker URL. No secrets. |
 | `js/data.js` | Scenarios, the 5 thinking dimensions, and the 7 roles (descriptions, honest entry notes, unglamorous realities). |
 | `js/roadmap-data.js` | Projects, degrees, master's/PhD areas and certifications per role. Review this yearly. |
+| `js/skillcheck-data.js` | Timed skill-check questions, five per role. |
+| `js/countries.js` | Per-country degree names, entry routes, universities, competitions and currency. |
 | `js/sims.js` | The seven "try the role" activities. |
 | `js/scoring.js` | AI call, response validation and the local fallback scorer. |
 | `worker/` | Cloudflare Worker proxy for Gemini. Not published to Pages. |
@@ -72,7 +84,7 @@ Settings live in `worker/wrangler.toml`:
 
 - `ALLOWED_ORIGINS` is already set to `https://kshitij1905.github.io`. For local testing against the real Worker, add `http://localhost:8000` (comma-separated), then remove it again.
 - `MODEL` defaults to `gemini-3.8-flash`, with `gemini-3.5-flash-lite` as a fallback when the main model is busy. Both were listed on Google's model page in December 2026. If Google retires them, change the names here; nothing else needs to change.
-- The rate limit is 5 analyses per IP per minute. Cloudflare only allows a period of 10 or 60 seconds.
+- The rate limit is 30 analyses per IP per minute, because a whole classroom usually shares one school IP. Cloudflare only allows a period of 10 or 60 seconds.
 
 For local Worker development, copy `worker/.dev.vars.example` to `worker/.dev.vars` and run `npm run dev`. `.dev.vars` is git-ignored.
 

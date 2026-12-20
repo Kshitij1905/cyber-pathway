@@ -51,14 +51,15 @@ const RESPONSE_SCHEMA = {
 const SYSTEM_PROMPT = `You are an honest, realistic cyber security career advisor for high school students (ages 14-18).
 You receive a student's answers to 8 everyday scenarios: the option they chose and, sometimes, a short written explanation.
 
-Score five dimensions from 0 to 100 as RELATIVE strengths (the strongest should be near 100):
+Score five dimensions as the PERCENTAGE of the student's evidence that points to each one. The five numbers must add up to 100:
 - investigative: finding out what happened from clues, details, evidence
 - systems: designing and building things that fit together and hold up
 - adversarial: spotting loopholes, thinking like an attacker
 - policy: rules, risk trade-offs, communicating with people
 - research: theory, maths, understanding why things work
 
-Then rank ALL seven roles (each exactly once), best match first, with a 0-100 match score:
+Then rank ALL seven roles (each exactly once), best match first, with a 0-100 match score that reflects how strongly the answers support that role.
+Be precise, not generous: a role that none of the answers support should score under 20, and only give two roles similar scores when the answers genuinely support both.
 ${ROLE_IDS.map(id => `- ${id}: ${ROLES[id]}`).join("\n")}
 
 Rules:
