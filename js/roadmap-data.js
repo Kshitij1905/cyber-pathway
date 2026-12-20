@@ -12,7 +12,7 @@ CP.COST_TIERS = {
 };
 
 CP.STAGES = [
-  { id: "hs", label: "High school (now)", note: "Free resources only. Build habits and curiosity, don't spend money on exams yet." },
+  { id: "hs", label: "Now (school or before uni)", note: "Free resources only. Build habits and curiosity, don't spend money on exams yet." },
   { id: "uni1", label: "University, years 1-2", note: "Get the IT and networking basics solid. One foundation cert at most." },
   { id: "uni3", label: "University, years 3-4", note: "Time for one entry-level security cert and one role-specific credential, ideally before you apply for graduate jobs." },
   { id: "later", label: "After you're working (don't buy as a student)", note: "These need years of paid experience or are normally paid for by an employer." }

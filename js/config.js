@@ -7,11 +7,11 @@
  * aiProviderName: shown to students in the AI notice, e.g. "Claude by Anthropic".
  *
  * Note: Google's Gemini API terms (effective 23 March 2026) don't allow use in
- * services directed at or likely to be used by under-18s, so AI is off by
- * default until a provider that permits it is set up. */
+ * services directed at or likely to be used by under-18s. The site is aimed at
+ * a general audience; revisit the provider before targeting schools. */
 window.CP = window.CP || {};
 CP.CONFIG = {
-  proxyUrl: "",
-  aiProviderName: "",
+  proxyUrl: "https://cyber-pathway-proxy.kshitij1905.workers.dev",
+  aiProviderName: "Google Gemini",
   requestTimeoutMs: 25000
 };

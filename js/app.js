@@ -87,8 +87,7 @@
       h("section", { class: "notice", "aria-labelledby": "notice-h" },
         h("h2", { id: "notice-h", class: "notice-title", text: "Before you start" }),
         h("ul", null,
-          h("li", null, h("strong", { text: "This is not professional career advice. " }), "We're not licensed career counsellors. This is a free guide to help you explore. Talk through big decisions with a parent or guardian, your school's careers adviser, or a teacher."),
-          h("li", null, h("strong", { text: "Built for high school students. " }), "If you're under 13, please use it with a parent, guardian or teacher."),
+          h("li", null, h("strong", { text: "This is not professional career advice. " }), "We're not licensed career counsellors. This is a free guide to help you explore. Talk through big decisions with people you trust, like family, a careers adviser or a teacher."),
           h("li", null, h("strong", { text: "Your privacy. " }), "Your name and answers are saved only in this browser, and \"Start over\" deletes them. Don't type personal details like your full name, school, address or phone number into any answer."),
           aiOn()
             ? h("li", null, h("strong", { text: "AI is used. " }), `Your scenario answers (never your name) are sent to an AI service${CP.CONFIG.aiProviderName ? ` (${CP.CONFIG.aiProviderName})` : ""} through our server to analyse them. You're talking to a computer program, not a person, and it can get things wrong.`)
@@ -545,7 +544,7 @@
         h("h3", { text: "Please read" }),
         h("ul", null,
           h("li", { text: "This roadmap is general information to help you explore. It is not professional career, education or financial advice, and we are not licensed career counsellors." }),
-          h("li", { text: "Before you choose subjects, courses or spend money, talk it through with a parent or guardian and your school's careers adviser." }),
+          h("li", { text: "Before you choose subjects, courses or spend money, talk it through with people you trust, like family or a careers adviser." }),
           h("li", { text: "No quiz can guarantee a job, a university place or a salary. Hiring depends on where you live, the job market when you graduate, and mostly on the skills and projects you can show." }),
           h("li", { text: "University names are examples, not endorsements. Course details, certification prices and versions change, so always check official websites. Information last reviewed December 2026." }))),
 

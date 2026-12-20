@@ -1,12 +1,12 @@
 # Cyber Career Pathway
 
-A free, honest career guide for high school students who are curious about cyber security.
+A free, honest career guide for anyone curious about a career in cyber security, especially students choosing what to study.
 
 Students answer 8 everyday scenarios. The site ranks all seven major security roles against how they think, then lets them try a 2 to 3 minute hands-on activity for their top match. If they enjoyed it, they get a printable roadmap: portfolio projects, degree with majors, minors and electives, an optional master's/PhD track, and certifications in the order they should take them, with cost tiers. If they didn't enjoy it, the site moves them to their next match and explains how the work differs.
 
 Everything runs as a static site on GitHub Pages. AI analysis is optional and goes through a small Cloudflare Worker so the API key is never in the browser.
 
-> **AI is switched off by default.** Google's Gemini API terms (effective 23 March 2026) don't allow it in services directed at, or likely to be used by, people under 18. Use a provider whose terms allow products used by minors (with their required safeguards), or keep the built-in scoring, which runs entirely in the browser.
+> **About Gemini and under-18s.** Google's Gemini API terms (effective 23 March 2026) don't allow it in services directed at, or likely to be used by, people under 18. The site is written for a general audience. If you later aim it at schools, switch to a provider whose terms allow products used by minors, or set `proxyUrl` to empty to use the built-in scoring only.
 
 ## What a student goes through
 

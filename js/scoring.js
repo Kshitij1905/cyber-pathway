@@ -149,6 +149,14 @@ window.CP = window.CP || {};
       const v = Number(data.dimensions && data.dimensions[d]);
       dimensions[d] = Number.isFinite(v) ? Math.round(Math.max(0, Math.min(100, v))) : local.dimensions[d];
     }
+    // The page shows dimensions as shares that add up to 100%. Older Worker
+    // prompts returned independent 0-100 strengths, so rescale either way.
+    const sum = DIM_IDS.reduce((t, d) => t + dimensions[d], 0);
+    if (sum > 0) {
+      for (const d of DIM_IDS) dimensions[d] = Math.round((dimensions[d] / sum) * 100);
+    } else {
+      Object.assign(dimensions, local.dimensions);
+    }
     return { source: "ai", summary: String(data.summary || local.summary).slice(0, 800), dimensions, ranking };
   }
 
@@ -170,7 +178,9 @@ window.CP = window.CP || {};
       if (!res.ok) throw new Error(`The AI service returned an error (${res.status})`);
       return validateAi(await res.json(), local);
     } catch (err) {
-      const msg = err.name === "AbortError" ? "The AI took too long to answer" : (err.message || "The AI couldn't be reached");
+      const msg = err.name === "AbortError" ? "The AI took too long to answer"
+        : err.name === "TypeError" ? "The AI service couldn't be reached"
+        : (err.message || "The AI service couldn't be reached");
       console.warn("AI analysis unavailable, using local scoring:", err);
       return { ...local, fallbackReason: `${msg}, so the built-in scoring rules were used instead.` };
     } finally {
